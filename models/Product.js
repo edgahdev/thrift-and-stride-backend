@@ -14,7 +14,7 @@ const productSchema = new mongoose.Schema(
       trim: true,
       validate: {
         validator: function (v) {
-          return /^https?:\/\/.+\.(jpg|jpeg|png|webp|svg|gif)$/.test(v);
+          return /^https?:\/\/.+/i.test(v); // Accepts ANY valid HTTP/HTTPS link
         },
         message: 'Please enter a valid image URL (http or https)',
       },
@@ -43,5 +43,4 @@ const productSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Export the model
 module.exports = mongoose.model('Product', productSchema);
